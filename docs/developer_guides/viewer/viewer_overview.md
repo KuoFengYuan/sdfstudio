@@ -28,25 +28,17 @@ The connection between the Bridge Server and the Client App works with WebSocket
 cd nerfstudio/viewer/app
 ```
 
-Install npm (to install yarn) and yarn
+Use [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) to install Node.js 22, then install Yarn Classic.
 
 ```shell
-sudo apt-get install npm
-npm install --global yarn
+nvm install 22
+npm install --global yarn@1.22.22
 ```
 
-Install nvm and set the node version
-Install nvm with [instructions](https://heynode.com/tutorial/install-nodejs-locally-nvm/).
+Install the locked dependencies and start the viewer. Yarn may warn that `webpack-dev-server` requests an older version of `webpack-dev-middleware`. The viewer pins version 7.4.6 to fix CVE-2026-76844.
 
 ```shell
-nvm install 17.8.0
-```
-
-Now running `node --version` in the shell should print "v17.8.0".
-Install package.json dependencies and start the client viewer app
-
-```shell
-yarn install
+yarn install --frozen-lockfile
 yarn start
 ```
 
@@ -74,16 +66,9 @@ We thank the authors and contributors to the following repos, which we've starte
 
 While running `yarn install`, you run into: `The engine "node" is incompatible with this module.`
 
-**Solution**:
-
-Install nvm with instructions at [instructions](https://heynode.com/tutorial/install-nodejs-locally-nvm/).
+The patched middleware requires Node.js 18.12 or later. Switch to the same Node.js version used by the viewer build and reinstall the dependencies.
 
 ```shell
-nvm install 17.8.0
-```
-
-If you cannot install nvm, try ignoring the engines
-
-```
-yarn install --ignore-engines
+nvm use 22
+yarn install --frozen-lockfile
 ```
